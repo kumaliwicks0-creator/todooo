@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Pink To-Do App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom right, #ffeef5, #fff6fa, #ffffff);
+      padding: 30px;
+      overflow-x: hidden;
+      color: #7a294f;
+    }
+
+    .floating {
+      position: fixed;
+      font-size: 60px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .flower1 { top: 20px; left: 30px; }
+    .puppy1 { top: 50px; right: 40px; }
+    .flower2 { bottom: 40px; left: 60px; }
+    .bone1 { bottom: 40px; right: 50px; }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .header {
+      background: rgba(255,255,255,0.85);
+      border-radius: 35px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffd9e8;
+      color: #a03361;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      color: #b8698e;
+      max-width: 550px;
+      line-height: 1.6;
+    }
+
+    .progress-box {
+      background: #ffe3ee;
+      padding: 25px;
+      border-radius: 30px;
+      text-align: center;
+      min-width: 220px;
+    }
+
+    .progress-box h2 {
+      font-size: 40px;
+      margin: 10px 0;
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: white;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ff8fb6;
+      transition: 0.4s;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 35px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1;
+      padding: 15px;
+      border-radius: 18px;
+      border: 2px solid #ffe1ec;
+      background: #fff7fa;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #ff9bc0;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pink-btn {
+      background: #ff8fb6;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: bold;
+    }
+
+    .pink-btn:hover {
+      background: #ff77a7;
+      transform: translateY(-2px);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #fff2f7;
+      color: #a85b7f;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .filter-btn.active {
+      background: #ff8fb6;
+      color: white;
+    }
+
+    .task {
+      background: white;
+      border-radius: 25px;
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 5px 15px rgba(255, 192, 203, 0.15);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .task-text.completed {
+      text-decoration: line-through;
+      color: #d7a1bb;
+    }
+
+    .icon-btn {
+      background: #fff2f7;
+      padding: 10px;
+      border-radius: 12px;
+      color: #b45f86;
+    }
+
+    .overview-card {
+      background: #fff2f7;
+      padding: 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+    }
+
+    .overview-card h3 {
+      color: #c76793;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .overview-card p {
+      font-size: 34px;
+      font-weight: bold;
+    }
+
+    .affirmation {
+      background: #fff2f7;
+      padding: 16px;
+      border-radius: 22px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reminder {
+      background: #ff8fb6;
+      color: white;
+      padding: 25px;
+      border-radius: 30px;
+      margin-top: 20px;
+    }
+
+    @media(max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating flower1">🌸</div>
+<div class="floating puppy1">🐶</div>
+<div class="floating flower2">🌷</div>
+<div class="floating bone1">🦴</div>
+
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="badge">🌸 Baby Pink Task Dashboard ✨</div>
+      <h1>My To-Do List</h1>
+      <p class="sub">
+        Stay organised in a soft, calming workspace with cute motivation and affirmations.
+      </p>
+    </div>
+
+    <div class="progress-box">
+      <p>Progress</p>
+      <h2 id="progressText">0%</h2>
+      <div class="bar">
+        <div class="bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <div class="card">
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Add a new task..." />
+        <button class="pink-btn" onclick="addTask()">+ Add Task</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('Pending', this)">Pending</button>
+        <button class="filter-btn" onclick="setFilter('Completed', this)">Completed</button>
+      </div>
+
+      <div id="taskList"></div>
+    </div>
+
+    <div>
+
+      <div class="card">
+        <h2>Overview</h2>
+
+        <div class="overview-card">
+          <h3>Total Tasks</h3>
+          <p id="totalTasks">0</p>
+        </div>
+
+        <div class="overview-card">
+          <h3>Pending</h3>
+          <p id="pendingTasks">0</p>
+        </div>
+
+        <div class="overview-card">
+          <h3>Completed</h3>
+          <p id="completedTasks">0</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>💖 Affirmations</h2>
+        <p style="margin-top:8px;color:#b8698e;font-size:14px;">
+          Add little reminders to brighten your day.
+        </p>
+
+        <div class="input-row" style="margin-top:15px;">
+          <input type="text" id="affirmationInput" placeholder="I am capable and calm..." />
+          <button class="pink-btn" onclick="addAffirmation()">Add</button>
+        </div>
+
+        <div id="affirmationList"></div>
+      </div>
+
+      <div class="reminder">
+        <h2>🐾 Gentle Reminder</h2>
+        <p style="margin-top:10px;line-height:1.6;">
+          Small progress is still progress. One task at a time 🌸
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  let affirmations = JSON.parse(localStorage.getItem('affirmations')) || [
+    'I am doing my best and that is enough.',
+    'Small steps still move me forward.',
+    'I can handle today with confidence.'
+  ];
+
+  let currentFilter = 'All';
+
+  function saveData() {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+    localStorage.setItem('affirmations', JSON.stringify(affirmations));
+  }
+
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    tasks.unshift({
+      id: Date.now(),
+      text,
+      completed: false
+    });
+
+    input.value = '';
+    saveData();
+    render();
+  }
+
+  function toggleTask(id) {
+    tasks = tasks.map(task =>
+      task.id === id
+        ? { ...task, completed: !task.completed }
+        : task
+    );
+
+    saveData();
+    render();
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    saveData();
+    render();
+  }
+
+  function editTask(id) {
+    const task = tasks.find(t => t.id === id);
+    const newText = prompt('Edit your task:', task.text);
+
+    if (newText && newText.trim()) {
+      task.text = newText.trim();
+      saveData();
+      render();
+    }
+  }
+
+  function setFilter(filter, btn) {
+    currentFilter = filter;
+
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.classList.remove('active');
+    });
+
+    btn.classList.add('active');
+    render();
+  }
+
+  function addAffirmation() {
+    const input = document.getElementById('affirmationInput');
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    affirmations.unshift(text);
+    input.value = '';
+
+    saveData();
+    renderAffirmations();
+  }
+
+  function deleteAffirmation(index) {
+    affirmations.splice(index, 1);
+    saveData();
+    renderAffirmations();
+  }
+
+  function renderAffirmations() {
+    const list = document.getElementById('affirmationList');
+
+    list.innerHTML = affirmations.map((item, index) => `
+      <div class="affirmation">
+        <span>🌸 ${item}</span>
+        <button class="icon-btn" onclick="deleteAffirmation(${index})">🗑️</button>
+      </div>
+    `).join('');
+  }
+
+  function render() {
+    const taskList = document.getElementById('taskList');
+
+    let filteredTasks = tasks;
+
+    if (currentFilter === 'Pending') {
+      filteredTasks = tasks.filter(task => !task.completed);
+    }
+
+    if (currentFilter === 'Completed') {
+      filteredTasks = tasks.filter(task => task.completed);
+    }
+
+    taskList.innerHTML = filteredTasks.map(task => `
+      <div class="task">
+        <div class="task-left">
+          <button class="icon-btn" onclick="toggleTask(${task.id})">
+            ${task.completed ? '✅' : '⭕'}
+          </button>
+
+          <div class="task-text ${task.completed ? 'completed' : ''}">
+            ${task.text}
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" onclick="editTask(${task.id})">✏️</button>
+          <button class="icon-btn" onclick="deleteTask(${task.id})">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.completed).length;
+    const pending = total - completed;
+    const progress = total ? Math.round((completed / total) * 100) : 0;
+
+    document.getElementById('totalTasks').textContent = total;
+    document.getElementById('pendingTasks').textContent = pending;
+    document.getElementById('completedTasks').textContent = completed;
+    document.getElementById('progressText').textContent = progress + '%';
+    document.getElementById('progressBar').style.width = progress + '%';
+  }
+
+  render();
+  renderAffirmations();
+</script>
+
+</body>
+</html>
